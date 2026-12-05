@@ -1,4 +1,13 @@
-# Vocabulaire — .htaccess v1.2 — 2026-11-17
+# Vocabulaire — .htaccess v1.3 — 2026-12-05 : à partir du 30/12/2026 (heure du serveur), toute adresse de ce dossier
+# (page, redirect.html, ancien lien) mène à examen-neerlandais.be (301, définitive). Avant cette date, la règle ne fait
+# rien. %{TIME} = AAAAMMJJhhmmss, heure du serveur (probablement UTC : 1h00 à Bruxelles) ; la page (v5.5.1) redirige
+# aussi elle-même à 0h00, heure belge.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{TIME} >=20261230000000
+  RewriteRule ^ https://examen-neerlandais.be/ [R=301,L]
+</IfModule>
+# v1.2 — 2026-11-17
 # Fichiers du dépôt GitHub qui ne doivent pas être lisibles en ligne.
 RedirectMatch 404 /\.git
 <FilesMatch "\.(md|yml|yaml)$">

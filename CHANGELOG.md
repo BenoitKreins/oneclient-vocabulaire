@@ -1,5 +1,15 @@
 # Vocabulaire / Woordenschat — journal des changements
 
+## v5.5.1 — 2026-12-05 (avec `.htaccess` v1.3)
+
+**Mise en ligne :** par GitHub. Rien ne change à l'écran avant le 15 décembre ; plus aucune intervention n'est nécessaire le 15 ni le 30 décembre.
+
+- **Redirection programmée le 30 décembre 2026** :
+  - serveur (`.htaccess` v1.3) : à partir du 30/12 à 0h00, heure du serveur (`RewriteCond %{TIME} >=20261230000000`), toute adresse de `/outils/vocabulaire/` mène à `https://examen-neerlandais.be/` (301, définitive) ; avant, la règle ne fait rien ;
+  - page, en filet de sécurité : à partir du 30/12 à 0h00, heure belge, la page de clôture mène elle-même à examen-neerlandais.be.
+- **Aperçu** `#apercu-cloture` : s'affiche (et se retire) sans recharger la page.
+- Vérifié : Apache 2.4 local (date réelle : pas de redirection ; date passée : 301 pour la page, `redirect.html` et `.git`) ; Chromium (aperçu sans rechargement, page encore là le 29/12 à 23h59, redirection le 30/12 à 0h01), aucune erreur. Le comportement de `%{TIME}` sur le serveur de Hostinger (LiteSpeed) ne pourra être constaté que le 30/12 ; la redirection de la page couvre ce cas.
+
 ## v5.5 — 2026-12-05
 
 **Mise en ligne :** par GitHub (fusion dans `main`, copie automatique par Hostinger), **avant le 15 décembre 2026**. `index.html` affiche « Vocabulaire 5.5 ». Jusqu'au 14 décembre inclus, rien ne change à l'écran.
