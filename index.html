@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr" class="h-full bg-slate-50">
 <head>
-  <meta name="app-version" content="Vocabulaire 5.4 — 2026-11-21">
+  <meta name="app-version" content="Vocabulaire 5.5 — 2026-12-05">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vocabulaire</title>
@@ -21,6 +21,9 @@
     .suggested { box-shadow: 0 0 0 3px #1d4ed8; }
     @media (max-width: 767px) { body:not(.stats-open) .m-detail { display: none !important; } #flashcard { touch-action: pan-y; } }
     @media (min-width: 768px) { .m-only { display: none !important; } }
+    /* v5.5 : application fermée à partir du 15/12/2026 (heure belge) : seuls la page de clôture, le compte et la sauvegarde restent */
+    body.app-closed .closed-hide { display: none !important; }
+    body:not(.app-closed) #view-closed { display: none !important; }
   </style>
 </head>
 <body class="h-full flex flex-col text-slate-800 antialiased selection:bg-blue-100">
@@ -36,7 +39,7 @@
           <span id="uiLangBadgeFR" class="text-blue-400 font-extrabold">FR</span><span class="text-slate-500">|</span><span id="uiLangBadgeNL" class="text-slate-400 font-normal">NL</span>
         </button>
         <label for="currentListSelect" class="sr-only">Liste active</label>
-        <select id="currentListSelect" class="bg-brand-800 text-xs text-white border border-slate-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-400 font-medium max-w-[110px] sm:max-w-[260px] truncate"></select>
+        <select id="currentListSelect" class="closed-hide bg-brand-800 text-xs text-white border border-slate-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-400 font-medium max-w-[110px] sm:max-w-[260px] truncate"></select>
         <button id="accountBtn" onclick="openSettingsModal('account')" class="relative w-8 h-8 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold flex items-center justify-center flex-shrink-0 shadow-sm" title="Compte">
           <span id="accountInitial">?</span><span id="syncDot" class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-brand-900 bg-slate-400"></span>
         </button>
@@ -45,21 +48,21 @@
           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         </button>
         <div id="gearDropdownMenu" class="hidden absolute right-0 top-11 w-64 max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-2xl border border-slate-200 py-2 z-50 text-sm text-slate-700" role="menu">
-          <button onclick="menuGo('study')" class="w-full text-left px-4 py-2.5 hover:bg-slate-50 flex items-center gap-3" role="menuitem"><span>🎓</span><span data-i18n="nav_study">Entraînement</span></button>
-          <button onclick="menuGo('manager')" class="w-full text-left px-4 py-2.5 hover:bg-slate-50 flex items-center gap-3" role="menuitem"><span>📚</span><span data-i18n="nav_manager">Termes</span></button>
+          <button onclick="menuGo('study')" class="closed-hide w-full text-left px-4 py-2.5 hover:bg-slate-50 flex items-center gap-3" role="menuitem"><span>🎓</span><span data-i18n="nav_study">Entraînement</span></button>
+          <button onclick="menuGo('manager')" class="closed-hide w-full text-left px-4 py-2.5 hover:bg-slate-50 flex items-center gap-3" role="menuitem"><span>📚</span><span data-i18n="nav_manager">Termes</span></button>
           <div class="my-1 border-t border-slate-100"></div>
-          <button onclick="menuGo('lists')" class="w-full text-left px-4 py-2.5 hover:bg-slate-50 flex items-center gap-3" role="menuitem"><span>📋</span><span data-i18n="modal_tab_lists">Listes</span></button>
-          <button onclick="menuGo('import')" class="w-full text-left px-4 py-2.5 hover:bg-slate-50 flex items-center gap-3" role="menuitem"><span>⚡</span><span data-i18n="modal_tab_import">Import par lot</span></button>
-          <button onclick="menuGo('audio')" class="w-full text-left px-4 py-2.5 hover:bg-slate-50 flex items-center gap-3" role="menuitem"><span>🔊</span><span data-i18n="modal_tab_audio">Audio</span></button>
+          <button onclick="menuGo('lists')" class="closed-hide w-full text-left px-4 py-2.5 hover:bg-slate-50 flex items-center gap-3" role="menuitem"><span>📋</span><span data-i18n="modal_tab_lists">Listes</span></button>
+          <button onclick="menuGo('import')" class="closed-hide w-full text-left px-4 py-2.5 hover:bg-slate-50 flex items-center gap-3" role="menuitem"><span>⚡</span><span data-i18n="modal_tab_import">Import par lot</span></button>
+          <button onclick="menuGo('audio')" class="closed-hide w-full text-left px-4 py-2.5 hover:bg-slate-50 flex items-center gap-3" role="menuitem"><span>🔊</span><span data-i18n="modal_tab_audio">Audio</span></button>
           <button onclick="menuGo('sync')" class="w-full text-left px-4 py-2.5 hover:bg-slate-50 flex items-center gap-3" role="menuitem"><span>💾</span><span data-i18n="modal_tab_sync">Sauvegarde</span></button>
-          <button onclick="menuGo('leitner')" class="w-full text-left px-4 py-2.5 hover:bg-slate-50 flex items-center gap-3" role="menuitem"><span>📦</span><span data-i18n="modal_tab_leitner">Méthode Leitner</span></button>
+          <button onclick="menuGo('leitner')" class="closed-hide w-full text-left px-4 py-2.5 hover:bg-slate-50 flex items-center gap-3" role="menuitem"><span>📦</span><span data-i18n="modal_tab_leitner">Méthode Leitner</span></button>
           <div class="my-1 border-t border-slate-100"></div>
           <button onclick="menuGo('account')" class="w-full text-left px-4 py-2.5 hover:bg-slate-50 flex items-center gap-3 text-blue-700 font-semibold" role="menuitem"><span>👤</span><span data-i18n="modal_tab_account">Compte</span></button>
         </div>
         </div>
       </div>
     </div>
-    <nav class="max-w-5xl mx-auto px-4 flex space-x-2 border-t border-slate-800/80 text-xs">
+    <nav class="closed-hide max-w-5xl mx-auto px-4 flex space-x-2 border-t border-slate-800/80 text-xs">
       <button onclick="switchTab('study')" id="tabBtn-study" class="tab-btn py-2.5 px-4 font-semibold border-b-2 border-blue-400 text-white flex items-center gap-1.5"><span>🎓</span> <span data-i18n="nav_study">Entraînement</span></button>
       <button onclick="switchTab('manager')" id="tabBtn-manager" class="tab-btn py-2.5 px-4 font-medium border-b-2 border-transparent text-slate-300 hover:text-white flex items-center gap-1.5"><span>📚</span> <span data-i18n="nav_manager">Termes</span></button>
     </nav>
@@ -68,7 +71,7 @@
   <main class="flex-1 overflow-y-auto p-4 md:p-6 max-w-5xl mx-auto w-full">
 
     <!-- ================= BANDEAU DE MIGRATION (v5.4) : nouvelle version sur examen-neerlandais.be ================= -->
-    <div id="migrationBanner" class="hidden mb-4 rounded-xl border border-blue-200 bg-blue-50 p-3 text-sm text-blue-900 shadow-sm" role="region" aria-labelledby="migrationTitle">
+    <div id="migrationBanner" class="closed-hide hidden mb-4 rounded-xl border border-blue-200 bg-blue-50 p-3 text-sm text-blue-900 shadow-sm" role="region" aria-labelledby="migrationTitle">
       <div class="flex items-start gap-3">
         <div class="flex-1 min-w-0">
           <p id="migrationTitle" class="font-bold" data-i18n="mig_title">Une nouvelle version est disponible : examen-neerlandais.be</p>
@@ -86,7 +89,31 @@
     </div>
 
     <!-- ================= ENTRAÎNEMENT ================= -->
-    <section id="view-study" class="space-y-4">
+    <!-- ================= CLÔTURE (v5.5) : à partir du 15/12/2026, l'application n'est plus utilisable ; export et synchronisation restent ================= -->
+    <section id="view-closed" class="max-w-xl mx-auto space-y-4" aria-labelledby="closedTitle">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3 text-sm text-slate-700">
+        <h2 id="closedTitle" class="text-xl font-bold text-slate-900" data-i18n="cl_title">Vocabulaire est fermé</h2>
+        <p data-i18n="cl_intro">Cette application n'est plus disponible depuis le 15 décembre 2026. Elle continue sur examen-neerlandais.be : vocabulaire (mêmes listes) et entraînement à l'oral.</p>
+        <a id="closedLink" href="https://examen-neerlandais.be/" target="_blank" rel="noopener" class="inline-block px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold" data-i18n="cl_cta">Aller sur examen-neerlandais.be</a>
+      </div>
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3 text-sm text-slate-700">
+        <h3 class="font-bold text-slate-900" data-i18n="cl_data_title">Récupérer tes données</h3>
+        <p id="closedSyncState" class="font-medium"></p>
+        <div id="closedOn" class="hidden space-y-2">
+          <p data-i18n="cl_on_help">Tes données sont dans ton compte : connecte-toi sur examen-neerlandais.be avec le même compte pour les retrouver. Envoie d'abord les dernières modifications restées sur cet appareil :</p>
+          <button type="button" id="closedSyncBtn" onclick="closedSync()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold" data-i18n="cl_sync">Synchroniser maintenant</button>
+        </div>
+        <div id="closedOff" class="hidden space-y-3">
+          <p><span class="font-bold" data-i18n="cl_off_account_b">Avec un compte</span> <span data-i18n="cl_off_account">: connecte-toi ici, tes données y sont envoyées, puis connecte-toi sur examen-neerlandais.be avec le même compte.</span></p>
+          <button type="button" id="closedConnectBtn" onclick="openSettingsModal('account')" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold" data-i18n="cl_connect">Se connecter et envoyer mes données</button>
+          <p><span class="font-bold" data-i18n="cl_off_file_b">Sans compte</span> <span data-i18n="cl_off_file">: télécharge ta sauvegarde, puis sur examen-neerlandais.be, menu ⚙ → Sauvegarde → Importer.</span></p>
+          <button type="button" id="closedExportBtn" onclick="exportBackupData()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg font-semibold" data-i18n="cl_export">Exporter ma sauvegarde</button>
+        </div>
+        <p class="text-xs text-slate-500" data-i18n="cl_end">Cette page reste disponible jusqu'au 30 décembre 2026, puis l'adresse mènera directement à examen-neerlandais.be.</p>
+      </div>
+    </section>
+
+    <section id="view-study" class="closed-hide space-y-4">
       <div id="statsCard" class="bg-white rounded-2xl p-3 sm:p-4 shadow-sm border border-slate-200">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2 sm:mb-3">
           <button type="button" id="statsCompact" onclick="toggleStatsPanel()" class="m-only flex items-center gap-1.5 text-xs font-semibold text-slate-700 min-w-0" aria-expanded="false">
@@ -231,7 +258,7 @@
     </section>
 
     <!-- ================= VOCABULAIRE ================= -->
-    <section id="view-manager" class="hidden space-y-4">
+    <section id="view-manager" class="closed-hide hidden space-y-4">
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col sm:flex-row gap-3 items-center justify-between">
         <div class="w-full sm:w-80 relative">
           <input type="text" id="searchTableInput" oninput="filterCardsTable()" placeholder="Rechercher un terme..." class="w-full pl-8 pr-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500">
@@ -275,11 +302,11 @@
       <div class="py-3 flex-shrink-0">
         <div class="flex space-x-1 bg-slate-200/70 p-1 rounded-xl text-xs font-semibold overflow-x-auto">
           <button id="modalTabBtn-account" onclick="switchSettingsSection('account')" class="px-3 py-1.5 rounded-lg whitespace-nowrap">👤 <span data-i18n="modal_tab_account">Compte</span></button>
-          <button id="modalTabBtn-lists" onclick="switchSettingsSection('lists')" class="px-3 py-1.5 rounded-lg whitespace-nowrap">📋 <span data-i18n="modal_tab_lists">Listes</span></button>
-          <button id="modalTabBtn-import" onclick="switchSettingsSection('import')" class="px-3 py-1.5 rounded-lg whitespace-nowrap">⚡ <span data-i18n="modal_tab_import">Import par lot</span></button>
-          <button id="modalTabBtn-audio" onclick="switchSettingsSection('audio')" class="px-3 py-1.5 rounded-lg whitespace-nowrap">🔊 <span data-i18n="modal_tab_audio">Audio</span></button>
+          <button id="modalTabBtn-lists" onclick="switchSettingsSection('lists')" class="closed-hide px-3 py-1.5 rounded-lg whitespace-nowrap">📋 <span data-i18n="modal_tab_lists">Listes</span></button>
+          <button id="modalTabBtn-import" onclick="switchSettingsSection('import')" class="closed-hide px-3 py-1.5 rounded-lg whitespace-nowrap">⚡ <span data-i18n="modal_tab_import">Import par lot</span></button>
+          <button id="modalTabBtn-audio" onclick="switchSettingsSection('audio')" class="closed-hide px-3 py-1.5 rounded-lg whitespace-nowrap">🔊 <span data-i18n="modal_tab_audio">Audio</span></button>
           <button id="modalTabBtn-sync" onclick="switchSettingsSection('sync')" class="px-3 py-1.5 rounded-lg whitespace-nowrap">💾 <span data-i18n="modal_tab_sync">Sauvegarde</span></button>
-          <button id="modalTabBtn-leitner" onclick="switchSettingsSection('leitner')" class="px-3 py-1.5 rounded-lg whitespace-nowrap">📦 <span data-i18n="modal_tab_leitner">Méthode Leitner</span></button>
+          <button id="modalTabBtn-leitner" onclick="switchSettingsSection('leitner')" class="closed-hide px-3 py-1.5 rounded-lg whitespace-nowrap">📦 <span data-i18n="modal_tab_leitner">Méthode Leitner</span></button>
         </div>
       </div>
       <div class="space-y-4 text-sm">
@@ -707,7 +734,7 @@ const DutchG2P = (function () {
 if (typeof module !== "undefined") module.exports = DutchG2P;
 
 
-  const APP_VERSION = "5.4";
+  const APP_VERSION = "5.5";
   const SPEAKER_ICON = '<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mt-px" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>';
   const OFFICIAL_LIST_ID = "official";
   const B1B2_LIST_ID = "b1b2";
@@ -733,6 +760,12 @@ if (typeof module !== "undefined") module.exports = DutchG2P;
       search_placeholder: "Rechercher (NL, FR, n°)...", btn_add_card: "Ajouter un terme", th_nl: "Terme NL", th_fr: "Terme FR", th_box: "Box", th_actions: "Actions",
       table_empty: "Aucun terme trouvé.", btn_show_more: "Afficher plus",
       modal_tab_lists: "Listes", modal_tab_import: "Import par lot", modal_tab_audio: "Audio", modal_tab_sync: "Sauvegarde",
+      cl_title: "Vocabulaire est fermé", cl_intro: "Cette application n'est plus disponible depuis le 15 décembre 2026. Elle continue sur examen-neerlandais.be : vocabulaire (mêmes listes) et entraînement à l'oral.", cl_cta: "Aller sur examen-neerlandais.be",
+      cl_data_title: "Récupérer tes données", cl_on_state: "Synchronisation active avec {email}.", cl_pending: "{n} modification(s) pas encore envoyée(s).", cl_all_sent: "Tout est envoyé.", cl_off_state: "Tes données sont seulement sur cet appareil.",
+      cl_on_help: "Tes données sont dans ton compte : connecte-toi sur examen-neerlandais.be avec le même compte pour les retrouver. Envoie d'abord les dernières modifications restées sur cet appareil :", cl_sync: "Synchroniser maintenant",
+      cl_off_account_b: "Avec un compte", cl_off_account: ": connecte-toi ici, tes données y sont envoyées, puis connecte-toi sur examen-neerlandais.be avec le même compte.", cl_connect: "Se connecter et envoyer mes données",
+      cl_off_file_b: "Sans compte", cl_off_file: ": télécharge ta sauvegarde, puis sur examen-neerlandais.be, menu ⚙ → Sauvegarde → Importer.", cl_export: "Exporter ma sauvegarde",
+      cl_end: "Cette page reste disponible jusqu'au 30 décembre 2026, puis l'adresse mènera directement à examen-neerlandais.be.",
       mig_title: "Une nouvelle version est disponible : examen-neerlandais.be", mig_intro: "Vocabulaire continue, et s'ajoute un module pour s'entraîner à l'oral. Tes données te suivent :",
       mig_account_b: "avec un compte", mig_account: ": connecte-toi sur le nouveau site avec le même compte, tout est repris ;",
       mig_local_b: "sans compte", mig_local: ": ici, menu ⚙ → Sauvegarde → Exporter ma sauvegarde, puis sur le nouveau site, menu ⚙ → Sauvegarde → Importer une sauvegarde.",
@@ -835,6 +868,12 @@ if (typeof module !== "undefined") module.exports = DutchG2P;
       search_placeholder: "Zoeken (NL, FR, nr.)...", btn_add_card: "Term toevoegen", th_nl: "NL term", th_fr: "FR term", th_box: "Vak", th_actions: "Acties",
       table_empty: "Geen termen gevonden.", btn_show_more: "Meer tonen",
       modal_tab_lists: "Lijsten", modal_tab_import: "Bulkimport", modal_tab_audio: "Audio", modal_tab_sync: "Back-up",
+      cl_title: "Woordenschat is gesloten", cl_intro: "Deze toepassing is sinds 15 december 2026 niet meer beschikbaar. Ze gaat verder op examen-neerlandais.be: woordenschat (dezelfde lijsten) en mondelinge oefening.", cl_cta: "Naar examen-neerlandais.be",
+      cl_data_title: "Je gegevens ophalen", cl_on_state: "Synchronisatie actief met {email}.", cl_pending: "{n} wijziging(en) nog niet verzonden.", cl_all_sent: "Alles is verzonden.", cl_off_state: "Je gegevens staan alleen op dit toestel.",
+      cl_on_help: "Je gegevens staan in je account: meld je op examen-neerlandais.be aan met hetzelfde account om ze terug te vinden. Verstuur eerst de laatste wijzigingen die nog op dit toestel staan:", cl_sync: "Nu synchroniseren",
+      cl_off_account_b: "Met een account", cl_off_account: ": meld je hier aan, je gegevens worden verstuurd, en meld je daarna op examen-neerlandais.be aan met hetzelfde account.", cl_connect: "Aanmelden en mijn gegevens versturen",
+      cl_off_file_b: "Zonder account", cl_off_file: ": download je back-up en ga op examen-neerlandais.be naar menu ⚙ → Back-up → Importeren.", cl_export: "Mijn back-up exporteren",
+      cl_end: "Deze pagina blijft beschikbaar tot 30 december 2026; daarna leidt het adres rechtstreeks naar examen-neerlandais.be.",
       mig_title: "Er is een nieuwe versie: examen-neerlandais.be", mig_intro: "Woordenschat blijft, en er komt een module bij om mondeling te oefenen. Je gegevens gaan mee:",
       mig_account_b: "met een account", mig_account: ": meld je op de nieuwe site aan met hetzelfde account, alles wordt overgenomen;",
       mig_local_b: "zonder account", mig_local: ": hier menu ⚙ → Back-up → Back-up exporteren, daarna op de nieuwe site menu ⚙ → Back-up → Back-up importeren.",
@@ -1136,11 +1175,34 @@ if (typeof module !== "undefined") module.exports = DutchG2P;
     const b = document.getElementById("migrationCloseBtn"); b.setAttribute("aria-label", t("mig_dismiss")); b.title = t("mig_dismiss");
   }
   function dismissMigrationBanner() { SafeStore.set(MIGRATION_BANNER_KEY, MIGRATION_BANNER_ID); document.getElementById("migrationBanner").classList.add("hidden"); }
+  // ---------- Clôture (v5.5) : à partir du 15/12/2026 à 0h00, heure belge (14/12 à 23h00 UTC), l'application est fermée ;
+  // restent la page de clôture, le compte (connexion, synchronisation, suppression) et la sauvegarde (export).
+  // Aperçu avant la date : adresse avec #apercu-cloture.
+  const CLOSE_AT = Date.UTC(2026, 11, 14, 23, 0, 0);
+  function isClosed() { return Date.now() >= CLOSE_AT || location.hash === "#apercu-cloture"; }
+  function applyClosedMode() {
+    const closed = isClosed();
+    document.body.classList.toggle("app-closed", closed);
+    if (closed) renderClosed();
+    return closed;
+  }
+  function renderClosed() {
+    if (!document.body.classList.contains("app-closed")) return;
+    const on = typeof Cloud !== "undefined" && Cloud.isOn(), n = on ? Cloud.pendingCount() : 0;
+    document.getElementById("closedOn").classList.toggle("hidden", !on);
+    document.getElementById("closedOff").classList.toggle("hidden", on);
+    document.getElementById("closedSyncState").textContent = on
+      ? t("cl_on_state").replace("{email}", (loadSyncMeta().email || "")) + " " + (n ? t("cl_pending").replace("{n}", n) : t("cl_all_sent"))
+      : t("cl_off_state");
+  }
+  async function closedSync() { const b = document.getElementById("closedSyncBtn"); b.disabled = true; try { await Cloud.syncNow(true); } finally { b.disabled = false; renderClosed(); } }
+
   function startApp() {
     const gl = SafeStore.get("learnvocabulary_ui_lang");
     if (gl === "nl" || gl === "fr") AppState.uiLang = gl;
     updateUiLanguage();
     showMigrationBanner();
+    applyClosedMode(); // v5.5
     document.addEventListener("click", (e) => { if (!e.target.closest("#gearDropdownMenu") && !e.target.closest("#gearMenuBtn")) closeGearMenu(); });
     const imported = importPreviousVersion();
     bootUser({ id: LOCAL_UID, email: loadSyncMeta().enabled ? loadSyncMeta().email : "" });
@@ -1198,6 +1260,7 @@ if (typeof module !== "undefined") module.exports = DutchG2P;
     document.querySelectorAll(".lang-fr").forEach((el) => (el.className = "lang-fr " + (lang === "fr" ? "text-blue-700" : "text-slate-400 font-normal")));
     document.querySelectorAll(".lang-nl").forEach((el) => (el.className = "lang-nl " + (lang === "nl" ? "text-blue-700" : "text-slate-400 font-normal")));
     if (typeof renderSyncStatus === "function") renderSyncStatus();
+    renderClosed(); // v5.5
     if (typeof renderLeitner === "function" && !document.getElementById("settingsSection-leitner").classList.contains("hidden")) renderLeitner();
     document.getElementById("uiLangBadgeFR").className = lang === "fr" ? "text-blue-400 font-extrabold" : "text-slate-400 font-normal";
     document.getElementById("uiLangBadgeNL").className = lang === "nl" ? "text-blue-400 font-extrabold" : "text-slate-400 font-normal";
@@ -1812,11 +1875,13 @@ if (typeof module !== "undefined") module.exports = DutchG2P;
   function openSettingsModal(section = "lists") { closeGearMenu(); renderAccountSection(); renderListsInModal(); renderListsDropdowns(); switchSettingsSection(section); document.getElementById("settingsModal").classList.remove("hidden"); }
   function closeSettingsModal() { document.getElementById("settingsModal").classList.add("hidden"); }
   function switchSettingsSection(section) {
+    if (isClosed() && section !== "account" && section !== "sync") section = "sync"; // v5.5
     document.getElementById("settingsPageTitle").textContent = t("modal_tab_" + section);
     if (section === "leitner") renderLeitner();
     ["account", "lists", "import", "audio", "sync", "leitner"].forEach((s) => {
       document.getElementById(`settingsSection-${s}`).classList.toggle("hidden", s !== section);
       document.getElementById(`modalTabBtn-${s}`).className = "px-3 py-1.5 rounded-lg whitespace-nowrap " + (s === section ? "bg-white shadow-sm text-slate-900 font-bold" : "text-slate-600 hover:text-slate-900 font-medium");
+      if (s !== "account" && s !== "sync") document.getElementById(`modalTabBtn-${s}`).classList.add("closed-hide"); // v5.5 : masqués une fois fermé
     });
   }
   function renderListsInModal() {
@@ -2051,7 +2116,7 @@ if (typeof module !== "undefined") module.exports = DutchG2P;
   function closeGearMenu() { const m = document.getElementById("gearDropdownMenu"); if (m) m.classList.add("hidden"); }
   function menuGo(target) {
     closeGearMenu();
-    if (target === "study" || target === "manager") { closeSettingsModal(); closeCardModal(); switchTab(target); return; }
+    if (target === "study" || target === "manager") { closeSettingsModal(); closeCardModal(); if (!isClosed()) switchTab(target); return; } // v5.5
     openSettingsModal(target);
   }
   function goHome() { closeGearMenu(); closeSettingsModal(); closeCardModal(); switchTab("study"); }
@@ -2366,7 +2431,7 @@ if (typeof module !== "undefined") module.exports = DutchG2P;
     },
 
     setStatus(s) { this.status = s; this.renderStatus(); },
-    renderStatus() { if (typeof renderSyncStatus === "function") renderSyncStatus(); }
+    renderStatus() { if (typeof renderSyncStatus === "function") renderSyncStatus(); if (typeof renderClosed === "function") renderClosed(); }
   };
 
   function unusedAutoLists(st) { const used = new Set(st.customCards.map((c) => c.listId)); return new Set(st.lists.filter((l) => l.auto && !used.has(l.id)).map((l) => l.id)); }
