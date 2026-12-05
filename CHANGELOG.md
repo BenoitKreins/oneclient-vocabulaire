@@ -1,5 +1,17 @@
 # Vocabulaire / Woordenschat — journal des changements
 
+## v5.5 — 2026-12-05
+
+**Mise en ligne :** par GitHub (fusion dans `main`, copie automatique par Hostinger), **avant le 15 décembre 2026**. `index.html` affiche « Vocabulaire 5.5 ». Jusqu'au 14 décembre inclus, rien ne change à l'écran.
+
+- **Clôture automatique le 15 décembre 2026 à 0h00, heure belge** (`CLOSE_AT`, 14/12 à 23h00 UTC) : l'application n'est plus utilisable (onglets Entraînement et Termes, liste active, bandeau, et dans les réglages Listes, Import par lot, Audio et Méthode Leitner masqués).
+- **Page « Vocabulaire est fermé »** (FR et NL) : lien vers examen-neerlandais.be ; récupération des données :
+  - avec la synchronisation active : état (compte, modifications pas encore envoyées) et « Synchroniser maintenant » ;
+  - sinon : « Se connecter et envoyer mes données » (écran Compte, connexion puis envoi au compte) ou « Exporter ma sauvegarde » (fichier à importer sur examen-neerlandais.be).
+- Restent accessibles : Compte (connexion, synchronisation, suppression des données et du compte) et Sauvegarde (export).
+- Aperçu avant la date : adresse avec `#apercu-cloture`.
+- Vérifié dans Chromium (date simulée avant et après la bascule, FR et NL, 1280 px et 390 px) : bascule à l'heure, page et boutons, onglets des réglages masqués, export valide, et ce fichier importé sur examen-neerlandais.be (site 1.20 : liste personnelle et terme repris), aucune erreur.
+
 ## v5.4 — 2026-11-21
 
 **Mise en ligne :** par GitHub (fusion dans `main`, copie automatique par Hostinger). `index.html` affiche « Vocabulaire 5.4 ».

@@ -2,6 +2,8 @@
 
 Application d'apprentissage du vocabulaire néerlandais (liste Selor, art. 11bis), en ligne sur https://oneclient.be/outils/vocabulaire/.
 
+**Fermée le 15 décembre 2026** (v5.5) : elle continue sur https://examen-neerlandais.be (dépôt `examen-langues`). Jusqu'au 30 décembre, une page de clôture permet encore d'exporter ou de synchroniser ses données ; ensuite, l'adresse redirige vers examen-neerlandais.be (`.htaccess` v1.3).
+
 ## Contenu
 
 | Fichier | Rôle |
